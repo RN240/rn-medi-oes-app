@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="manifest" href="manifest.json" />
+  <title>R&N — Medições</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="title">R&amp;N — Medições</div>
+      <div class="subtitle" id="buildBadge">Build v12</div>
+    </div>
+    <div class="lang">
+      <button id="btnPT" class="chip" type="button">PT</button>
+      <button id="btnFR" class="chip" type="button">FR</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2 id="hApt">Informações do apartamento</h2>
+      <div class="formgrid">
+        <label><span id="lblDate">Data</span><input id="aptDate" type="date" /></label>
+        <label><span id="lblPrice">Preço (CHF/m²) — opcional</span><input id="priceChf" inputmode="decimal" placeholder="ex: 38" /></label>
+        <label><span id="lblChantier">Chantier Nº / Nome</span><input id="chantier" placeholder="ex: Chantier 12 — Rue…" /></label>
+        <label><span id="lblAptNo">Apartamento Nº</span><input id="aptNo" placeholder="ex: 3" /></label>
+        <label><span id="lblEtage">Étage Nº</span><input id="etage" placeholder="ex: 2" /></label>
+        <label><span id="lblCrepi">Tipo de crépi</span><input id="crepi" placeholder="ex: ribé 1mm" /></label>
+        <label class="span2"><span id="lblImmeuble">Nome do imóvel / apartamento</span><input id="immeuble" placeholder="ex: Immeuble A — Apto 3" /></label>
+        <label><span id="lblBidons">Bidons — opcional</span><input id="bidons" inputmode="numeric" placeholder="ex: 12" /></label>
+
+        <label><span id="lblHeight">Altura do apartamento (m) *</span><input id="aptHeight" inputmode="decimal" placeholder="ex: 2,50" /></label>
+        <label class="checkbox"><input id="hideEmpty" type="checkbox" /> <span id="lblHideEmpty">Esconder divisões vazias</span></label>
+
+        <label><span id="lblDoorW">Porta interior padrão — Largura (m)</span><input id="doorW" inputmode="decimal" placeholder="ex: 0,80" /></label>
+        <label><span id="lblDoorH">Porta interior padrão — Altura (m)</span><input id="doorH" inputmode="decimal" placeholder="ex: 2,00" /></label>
+      </div>
+      <p class="hint" id="hintDoors">Regra: nas divisões só metes quantidade de portas interiores. A medida vem daqui. A porta de entrada é sempre manual. Janelas manuais.</p>
+      <div class="actions">
+        <button id="btnSave" class="btn primary" type="button">Guardar</button>
+        <button id="btnPrint" class="btn" type="button">Exportar PDF (Imprimir)</button>
+        <button id="btnNew" class="btn" type="button">Novo apartamento</button>
+        <button id="btnReset" class="btn danger" type="button">Apagar tudo</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="roomsHeader">
+        <h2 id="hRooms">Divisões (cartões)</h2>
+        <button id="btnAddRoom" class="btn" type="button">+ Adicionar divisão</button>
+      </div>
+      <div id="rooms"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><span id="totNetLabel">Área líquida total</span>: <strong id="totNet">0,00</strong> m²</div>
+    <div><span id="totChfLabel">Total geral</span>: <strong id="totChf">—</strong></div>
+    <div class="muted" id="footerHint">Guarda automaticamente no browser (offline).</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
